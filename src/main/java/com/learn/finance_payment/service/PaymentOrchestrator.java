@@ -10,6 +10,7 @@ import com.learn.finance_payment.decorator.LoggingPaymentDecorator;
 import com.learn.finance_payment.enums.PaymentMethod;
 import com.learn.finance_payment.factory.PaymentMethodFactory;
 import com.learn.finance_payment.handler.CreditCardPaymentHandler;
+import com.learn.finance_payment.handler.PaymentChainBuilder;
 import com.learn.finance_payment.handler.PaymentHandler;
 import com.learn.finance_payment.handler.PointWalletPaymentHandler;
 import com.learn.finance_payment.handler.VirtualAccountPaymentHandler;
@@ -25,6 +26,7 @@ public class PaymentOrchestrator {
 	
 	private final PaymentMethodFactory factory;
 	private final PaymentCommandQueue queue;
+	private final PaymentChainBuilder chainBuilder;
 	
 	public void handlePayment(TransactionRequestDto request, String idempotencyKey) {
 		
@@ -36,12 +38,9 @@ public class PaymentOrchestrator {
 		PaymentStrategy creditCard = new LoggingPaymentDecorator(factory.getProcessor(PaymentMethod.CREDIT_CARD));
 		PaymentStrategy virtualAccount = new LoggingPaymentDecorator(factory.getProcessor(PaymentMethod.VIRTUAL_ACCOUNT));
 		
-		PaymentHandler walletPaymentHandler = new PointWalletPaymentHandler(splitPayment);
-		PaymentHandler ccHandler = new CreditCardPaymentHandler(creditCard);
-		PaymentHandler vaHandler = new VirtualAccountPaymentHandler(virtualAccount);
-		walletPaymentHandler.setNext(ccHandler).setNext(vaHandler);
+		PaymentHandler handler = chainBuilder.build(List.of(splitPayment, creditCard, virtualAccount));
 		
-		PaymentCommand command = new ProcessPaymentCommand(request.getUserId(), request.getAmount(), walletPaymentHandler, 
+		PaymentCommand command = new ProcessPaymentCommand(request.getUserId(), request.getAmount(), handler, 
 				request.getPaymentMethod(), request.getMerchantCode(), idempotencyKey);
 		boolean accepted = queue.submit(command);
 		if (!accepted) {

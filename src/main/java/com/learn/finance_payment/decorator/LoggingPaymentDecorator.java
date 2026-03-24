@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 import com.learn.finance_payment.enums.PaymentMethod;
+import com.learn.finance_payment.handler.PaymentHandler;
 import com.learn.finance_payment.model.PaymentResult;
 import com.learn.finance_payment.strategy.PaymentStrategy;
 import com.learn.finance_payment.visitor.PaymentVisitor;
@@ -38,5 +39,10 @@ public class LoggingPaymentDecorator implements PaymentStrategy{
 	@Override
 	public void accept(PaymentVisitor visitor) {
 		delegate.accept(visitor);
+	}
+
+	@Override
+	public PaymentHandler createHandler() {
+		return delegate.createHandler();
 	}
 }

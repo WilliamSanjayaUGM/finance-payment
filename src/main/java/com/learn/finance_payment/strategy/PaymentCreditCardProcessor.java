@@ -9,6 +9,9 @@ import org.springframework.stereotype.Component;
 import com.learn.finance_payment.entity.WalletCreditCard;
 import com.learn.finance_payment.enums.PaymentMethod;
 import com.learn.finance_payment.enums.PaymentStatus;
+import com.learn.finance_payment.handler.CreditCardPaymentHandler;
+import com.learn.finance_payment.handler.PaymentHandler;
+import com.learn.finance_payment.handler.PointPaymentHandler;
 import com.learn.finance_payment.model.PaymentResult;
 import com.learn.finance_payment.repository.TransactionLedgerRespoitory;
 import com.learn.finance_payment.repository.WalletCreditCardRepository;
@@ -68,5 +71,9 @@ public class PaymentCreditCardProcessor extends AbstractPaymentProcessor{
 	protected PaymentMethod getMethodStrategy() {
 		return getMethod();
 	}
-
+	
+	@Override
+	public PaymentHandler createHandler() {
+		return new CreditCardPaymentHandler(this);
+	}
 }

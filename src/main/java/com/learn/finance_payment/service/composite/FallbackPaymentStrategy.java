@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import com.learn.finance_payment.enums.PaymentMethod;
 import com.learn.finance_payment.enums.PaymentStatus;
+import com.learn.finance_payment.handler.PaymentHandler;
 import com.learn.finance_payment.model.PaymentResult;
 import com.learn.finance_payment.strategy.PaymentStrategy;
 import com.learn.finance_payment.visitor.PaymentVisitor;
@@ -41,6 +42,12 @@ public class FallbackPaymentStrategy implements PaymentStrategy{
 		for(PaymentStrategy strategy : strategies) {
 			strategy.accept(visitor);
 		}
+	}
+	
+	//Note: Now below is currently not used yet
+	@Override
+	public PaymentHandler createHandler() {
+		return null;
 	}
 
 }

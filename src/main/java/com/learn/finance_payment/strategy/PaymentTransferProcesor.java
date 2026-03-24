@@ -12,6 +12,9 @@ import com.learn.finance_payment.entity.Wallet;
 import com.learn.finance_payment.entity.WalletBalance;
 import com.learn.finance_payment.enums.PaymentMethod;
 import com.learn.finance_payment.enums.PaymentStatus;
+import com.learn.finance_payment.handler.CreditCardPaymentHandler;
+import com.learn.finance_payment.handler.PaymentHandler;
+import com.learn.finance_payment.handler.TransferPaymentHandler;
 import com.learn.finance_payment.model.PaymentResult;
 import com.learn.finance_payment.repository.TransactionLedgerRespoitory;
 import com.learn.finance_payment.repository.WalletBalanceRepository;
@@ -90,5 +93,10 @@ public class PaymentTransferProcesor extends AbstractPaymentProcessor{
 	@Override
 	protected PaymentMethod getMethodStrategy() {
 		return getMethod();
+	}
+	
+	@Override
+	public PaymentHandler createHandler() {
+		return new TransferPaymentHandler(this);
 	}
 }

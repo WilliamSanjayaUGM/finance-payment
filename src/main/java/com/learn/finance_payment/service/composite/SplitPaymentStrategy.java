@@ -6,6 +6,8 @@ import java.util.UUID;
 
 import com.learn.finance_payment.enums.PaymentMethod;
 import com.learn.finance_payment.enums.PaymentStatus;
+import com.learn.finance_payment.handler.PaymentHandler;
+import com.learn.finance_payment.handler.SplitPaymentHandler;
 import com.learn.finance_payment.model.PaymentResult;
 import com.learn.finance_payment.strategy.PaymentStrategy;
 import com.learn.finance_payment.visitor.PaymentVisitor;
@@ -55,5 +57,10 @@ public class SplitPaymentStrategy implements PaymentStrategy{
 		for(PaymentStrategy strategy : strategies) {
 			strategy.accept(visitor);
 		}
+	}
+
+	@Override
+	public PaymentHandler createHandler() {
+		return new SplitPaymentHandler(this);
 	}
 }

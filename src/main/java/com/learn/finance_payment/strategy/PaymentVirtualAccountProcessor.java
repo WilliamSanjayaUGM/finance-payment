@@ -8,6 +8,8 @@ import org.springframework.stereotype.Component;
 import com.learn.finance_payment.entity.Wallet;
 import com.learn.finance_payment.enums.PaymentMethod;
 import com.learn.finance_payment.enums.PaymentStatus;
+import com.learn.finance_payment.handler.PaymentHandler;
+import com.learn.finance_payment.handler.VirtualAccountPaymentHandler;
 import com.learn.finance_payment.model.PaymentResult;
 import com.learn.finance_payment.repository.TransactionLedgerRespoitory;
 import com.learn.finance_payment.repository.WalletRepository;
@@ -48,5 +50,10 @@ public class PaymentVirtualAccountProcessor extends AbstractPaymentProcessor {
 	@Override
 	protected PaymentMethod getMethodStrategy() {
 		return getMethod();
+	}
+	
+	@Override
+	public PaymentHandler createHandler() {
+		return new VirtualAccountPaymentHandler(this);
 	}
 }
